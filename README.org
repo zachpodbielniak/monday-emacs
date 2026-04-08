@@ -1,0 +1,97 @@
+#+TITLE: monday.el
+#+AUTHOR: Zach Podbielniak
+
+An Emacs client for [[https://monday.com][monday.com]] using their GraphQL API.
+
+* Features
+
+- Browse workspaces, boards, and items in a hierarchical view
+- Sortable columns with dynamic layout from board column definitions
+- Item detail view with updates/comments
+- Create items, update statuses, edit column values
+- Add updates/comments with a compose buffer
+- Delete items
+- Transient menus for quick actions
+- Evil mode keybindings (works with Doom Emacs)
+- Auth via =~/.authinfo= or customizable token
+
+* Requirements
+
+- Emacs 28.1+
+- [[https://github.com/tkf/emacs-request][request.el]]
+- [[https://github.com/magit/transient][transient]]
+
+* Installation
+
+** Doom Emacs
+
+In =packages.el=:
+
+#+begin_src emacs-lisp
+(package! monday
+  :recipe (:host nil :repo "https://git.podbielniak.com/zachpodbielniak/emacs-monday"))
+#+end_src
+
+In =config.el=:
+
+#+begin_src emacs-lisp
+(use-package! monday
+  :commands (monday)
+  :config
+  (map! :leader
+        :desc "monday.com" "M" #'monday))
+#+end_src
+
+** straight.el
+
+#+begin_src emacs-lisp
+(straight-use-package
+ '(monday :type git :repo "https://git.podbielniak.com/zachpodbielniak/emacs-monday"))
+#+end_src
+
+* Setup
+
+Add your monday.com API token to =~/.authinfo=:
+
+#+begin_example
+machine api.monday.com password YOUR_TOKEN_HERE
+#+end_example
+
+Or set =monday-api-token= directly:
+
+#+begin_src emacs-lisp
+(setq monday-api-token "your-token")
+#+end_src
+
+* Usage
+
+Run =M-x monday= to open the workspace list.
+
+** Navigation
+
+| Key       | Action                    |
+|-----------+---------------------------|
+| =RET= / =L= | Go deeper (open at point) |
+| =J=         | Go back to parent view    |
+| =?=         | Open transient menu       |
+| =n=         | Next page (board items)   |
+| =g=         | Refresh                   |
+
+The navigation hierarchy is:
+
+#+begin_example
+Workspaces -> Boards -> Items -> Item Detail
+#+end_example
+
+** Actions (from transient menu)
+
+- =c= - Create item
+- =s= - Change status
+- =e= - Edit column value
+- =u= - Add update/comment
+- =d= - Delete item
+- =o= - Open in browser
+
+* License
+
+GPL-3.0-or-later
